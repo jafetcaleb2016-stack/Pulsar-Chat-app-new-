@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">PulsarChat</string>
+    <string name="app_tagline">Mensajería cifrada E2EE, llamadas y stickers con sonido</string>
+    <string name="sign_in_google">Continuar con Google</string>
+    <string name="e2ee_badge">Cifrado de extremo a extremo (ECDH + AES-256-GCM)</string>
+    <string name="tab_chats">Chats</string>
+    <string name="tab_statuses">Estados</string>
+    <string name="tab_stickers">Stickers</string>
+    <string name="tab_calls">Llamadas</string>
+    <string name="notif_channel_messages_name">Mensajes en tiempo real</string>
+    <string name="notif_channel_messages_desc">Notificaciones instantáneas de mensajes cifrados y stickers</string>
+    <string name="notif_channel_calls_name">Llamadas de voz y video</string>
+    <string name="notif_channel_calls_desc">Alertas entrantes de llamadas de voz y videollamadas</string>
+</resources>

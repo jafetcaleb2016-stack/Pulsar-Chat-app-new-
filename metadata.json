@@ -1,0 +1,6 @@
+{
+  "name": "PulsarChat",
+  "description": "Mensajería instantánea cifrada de extremo a extremo con grupos, estados, llamadas de voz/video, modo oscuro y stickers animados con sonido.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

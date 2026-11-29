@@ -1,0 +1,223 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account preferences and E2EE public key metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "darkMode": { "type": "string", "enum": ["DARK", "LIGHT", "SYSTEM"] },
+        "notificationsEnabled": { "type": "boolean" },
+        "publicKeyBase64": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "darkMode", "notificationsEnabled", "publicKeyBase64", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public non-PII user directory profile with ECDH P-256 public key for E2EE.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "handle": { "type": "string" },
+        "about": { "type": "string" },
+        "avatarColorHex": { "type": "string" },
+        "publicKeyBase64": { "type": "string" },
+        "discoverable": { "type": "boolean" },
+        "online": { "type": "boolean" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "handle", "about", "avatarColorHex", "publicKeyBase64", "discoverable", "online", "lastSeenAt", "createdAt", "updatedAt"]
+    },
+    "InboxEntry": {
+      "title": "InboxEntry",
+      "description": "Per-user fan-out inbox pointer for scalable O(1) chat list queries.",
+      "type": "object",
+      "properties": {
+        "convId": { "type": "string" },
+        "title": { "type": "string" },
+        "kind": { "type": "string", "enum": ["DIRECT", "GROUP", "SELF"] },
+        "memberUids": { "type": "array" },
+        "lastMessageCiphertext": { "type": "string" },
+        "lastMessageIv": { "type": "string" },
+        "lastMessageType": { "type": "string", "enum": ["TEXT", "STICKER", "VOICE_NOTE", "SYSTEM"] },
+        "lastSenderUid": { "type": "string" },
+        "lastSenderName": { "type": "string" },
+        "unreadCount": { "type": "integer" },
+        "e2eeVerified": { "type": "boolean" },
+        "peerUid": { "type": "string" },
+        "peerPublicKeyBase64": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["convId", "title", "kind", "memberUids", "lastMessageCiphertext", "lastMessageIv", "lastMessageType", "lastSenderUid", "lastSenderName", "unreadCount", "e2eeVerified", "peerUid", "peerPublicKeyBase64", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct, self-vault, or group conversation metadata.",
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "enum": ["DIRECT", "GROUP", "SELF"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "creatorUid": { "type": "string" },
+        "adminUids": { "type": "array" },
+        "memberUids": { "type": "array" },
+        "encryptionAlgo": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["kind", "title", "description", "creatorUid", "adminUids", "memberUids", "encryptionAlgo", "createdAt", "updatedAt"]
+    },
+    "KeyEnvelope": {
+      "title": "KeyEnvelope",
+      "description": "ECDH-wrapped AES-256 group room key envelope per member.",
+      "type": "object",
+      "properties": {
+        "convId": { "type": "string" },
+        "memberUid": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderPublicKeyBase64": { "type": "string" },
+        "wrappedKeyBase64": { "type": "string" },
+        "ivBase64": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["convId", "memberUid", "senderUid", "senderPublicKeyBase64", "wrappedKeyBase64", "ivBase64", "memberUids", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "End-to-end encrypted message or animated sound sticker (max 20s).",
+      "type": "object",
+      "properties": {
+        "convId": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "messageType": { "type": "string", "enum": ["TEXT", "STICKER", "VOICE_NOTE", "SYSTEM"] },
+        "ciphertextBase64": { "type": "string" },
+        "ivBase64": { "type": "string" },
+        "encryptionAlgo": { "type": "string" },
+        "stickerId": { "type": "string" },
+        "stickerTitle": { "type": "string" },
+        "stickerEmoji": { "type": "string" },
+        "stickerImageBase64": { "type": "string" },
+        "stickerMotion": { "type": "string" },
+        "stickerSoundType": { "type": "string" },
+        "stickerAudioBase64": { "type": "string" },
+        "stickerDurationMs": { "type": "integer" },
+        "stickerBgHex": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["convId", "senderUid", "senderName", "memberUids", "messageType", "ciphertextBase64", "ivBase64", "encryptionAlgo", "createdAt", "updatedAt"]
+    },
+    "SoundSticker": {
+      "title": "SoundSticker",
+      "description": "Custom animated sticker with sound (max 20000ms = 20s).",
+      "type": "object",
+      "properties": {
+        "creatorUid": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "title": { "type": "string" },
+        "emoji": { "type": "string" },
+        "imageBase64": { "type": "string" },
+        "bgHex": { "type": "string" },
+        "motion": { "type": "string", "enum": ["BOUNCE", "PULSE", "SPIN", "SHAKE", "FLOAT", "NEON_WAVE"] },
+        "soundType": { "type": "string", "enum": ["RECORDED_AUDIO", "SYNTH_CHIME", "SYNTH_LAUGH", "SYNTH_ALERT", "SYNTH_APPLAUSE", "SYNTH_CHILL", "SYNTH_LASER"] },
+        "audioBase64": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "publicPack": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorUid", "creatorName", "title", "emoji", "imageBase64", "bgHex", "motion", "soundType", "audioBase64", "durationMs", "publicPack", "createdAt", "updatedAt"]
+    },
+    "StatusUpdate": {
+      "title": "StatusUpdate",
+      "description": "24-hour status update (Estado) with optional image or animated sound sticker.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorColorHex": { "type": "string" },
+        "caption": { "type": "string" },
+        "bgHex": { "type": "string" },
+        "imageBase64": { "type": "string" },
+        "stickerEmoji": { "type": "string" },
+        "stickerMotion": { "type": "string" },
+        "stickerSoundType": { "type": "string" },
+        "stickerDurationMs": { "type": "integer" },
+        "viewCount": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "authorColorHex", "caption", "bgHex", "viewCount", "active", "createdAt", "updatedAt"]
+    },
+    "CallSignal": {
+      "title": "CallSignal",
+      "description": "Real-time voice or video call signaling session.",
+      "type": "object",
+      "properties": {
+        "callerUid": { "type": "string" },
+        "callerName": { "type": "string" },
+        "calleeUid": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "convId": { "type": "string" },
+        "callType": { "type": "string", "enum": ["VOICE", "VIDEO"] },
+        "status": { "type": "string", "enum": ["RINGING", "CONNECTED", "ENDED", "DECLINED"] },
+        "e2eeFingerprint": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerUid", "callerName", "calleeUid", "calleeName", "participantUids", "convId", "callType", "status", "e2eeFingerprint", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account preferences and PII isolation."
+    },
+    "/user_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public non-PII user directory and E2EE public keys."
+    },
+    "/users/{userId}/inbox/{convId}": {
+      "schema": { "$ref": "#/entities/InboxEntry" },
+      "description": "Per-user inbox entries for scalable O(1) chat list queries."
+    },
+    "/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Conversation metadata for direct, self, and group chats."
+    },
+    "/conversations/{convId}/key_envelopes/{memberUid}": {
+      "schema": { "$ref": "#/entities/KeyEnvelope" },
+      "description": "Wrapped AES-256 room keys per group member."
+    },
+    "/conversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "End-to-end encrypted messages and sound stickers."
+    },
+    "/stickers/{stickerId}": {
+      "schema": { "$ref": "#/entities/SoundSticker" },
+      "description": "Animated stickers with sound (max 20 seconds)."
+    },
+    "/statuses/{statusId}": {
+      "schema": { "$ref": "#/entities/StatusUpdate" },
+      "description": "24-hour user statuses."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSignal" },
+      "description": "Real-time voice and video call signaling."
+    }
+  }
+}
